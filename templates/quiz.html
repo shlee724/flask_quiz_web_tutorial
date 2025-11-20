@@ -22,14 +22,13 @@
 {% endif %}
 
 <form method="POST">
-  {% set letters = 'abcdefghij' %}
   {% for q in quiz %}
   {% set question_index = loop.index0 %}
   <div class="card">
     <p><b>{{ loop.index }}. {{ q.question }}</b></p>
     {% for option in q.options %}
     <label style="display: block; padding: 8px; margin: 5px 0; cursor: pointer; border-radius: 5px; transition: background 0.2s;">
-      <input type="radio" name="q{{ question_index }}" value="{{ letters[loop.index0] }}" required style="margin-right: 8px;">
+      <input type="radio" name="q{{ question_index }}" value="{{ loop.index0 }}" required style="margin-right: 8px;">
       {{ loop.index }}. {{ option }}
     </label>
     {% endfor %}

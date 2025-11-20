@@ -12,7 +12,7 @@ QUIZ = [
             "Cola Mugggo sippen Time",
             "Coding Medical Technology"
         ],
-        "answer": "d"  # 4번 (인덱스 3)
+        "answer": 3  # 4번 (인덱스 3)
     },
     {
         "question": "COMET에서는 무엇을 하나요?",
@@ -23,7 +23,7 @@ QUIZ = [
             "친목 도모 및 모임 활동",
             "모두"
         ],
-        "answer": "e"  # 5번 (인덱스 4)
+        "answer": 4  # 5번 (인덱스 4)
     },
     {
         "question": "어떤 사람이 지원할 수 있나요?",
@@ -34,7 +34,7 @@ QUIZ = [
             "밥만 드시러 오실 분",
             "모두"
         ],
-        "answer": "e"  # 5번 (인덱스 4)
+        "answer": 4  # 5번 (인덱스 4)
     },
     {
         "question": "코멧에 지원하려면?",
@@ -44,7 +44,7 @@ QUIZ = [
             "김정란 학장님께 연락",
             "충남대 총장님께 연락"
         ],
-        "answer": "a"  # 1번 (인덱스 0)
+        "answer": 0  # 1번 (인덱스 0)
     },
     {
         "question": "코멧은 재미있는 동아리일까요?",
@@ -52,7 +52,7 @@ QUIZ = [
             "네!",
             "아니요"
         ],
-        "answer": "a"  # 1번 (인덱스 0)
+        "answer": 0  # 1번 (인덱스 0)
     }
 ]
 
@@ -66,8 +66,12 @@ def home():
 def quiz():
     if request.method == "POST":
         for i, q in enumerate(QUIZ):
-            user_answer = request.form.get(f"q{i}", "").strip().lower()
-            if user_answer != q["answer"].lower():
+            user_answer = request.form.get(f"q{i}", "").strip()
+            try:
+                selected_index = int(user_answer)
+            except ValueError:
+                return render_template("quiz.html", quiz=QUIZ, error=True)
+            if selected_index != q["answer"]:
                 return render_template("quiz.html", quiz=QUIZ, error=True)
         return redirect(url_for("result"))
     return render_template("quiz.html", quiz=QUIZ, error=False)
